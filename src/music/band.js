@@ -5,7 +5,7 @@ export { LOOKAHEAD };
  * The Christmas tour's music: carols, played the way a rock orchestra plays
  * them on Christmas Eve. A piano picks out the carol alone, slowly; then the
  * drums come in under a wall of chugging guitars, the strings saw away at
- * it, a choir swells behind, sleigh bells shake on every eighth note, and a
+ * it, a choir swells behind, sleigh bells shake on every beat, and a
  * pair of lead guitars scream the tune in harmony. It is all made on the
  * spot with Web Audio, no samples, on the engine's instruments
  * (`music/band.rocknroller-iii`), with a choir, sleigh bells, a celesta and
@@ -367,12 +367,15 @@ export function createBand(ctx, out, noise) {
   limiter.ratio.value = 20;
   limiter.attack.value = 0.001;
   limiter.release.value = 0.08;
-  // The top end taken down a little and rolled off above the cymbals, so nothing up there is shrill.
+  // The top end taken down and rolled off above the cymbals, so nothing up there is shrill.
   const air = ctx.createBiquadFilter();
-  air.type = 'highshelf'; air.frequency.value = 6000; air.gain.value = -3;
+  air.type = 'highshelf'; air.frequency.value = 4200; air.gain.value = -6;
   const roof = ctx.createBiquadFilter();
-  roof.type = 'lowpass'; roof.frequency.value = 11000; roof.Q.value = 0.5;
-  bus.connect(air).connect(roof).connect(glue);
+  roof.type = 'lowpass'; roof.frequency.value = 8000; roof.Q.value = 0.5;
+  // And a broad dip through the presence range, where a stack of distorted saws turns harsh.
+  const presence = ctx.createBiquadFilter();
+  presence.type = 'peaking'; presence.frequency.value = 3000; presence.Q.value = 0.8; presence.gain.value = -5;
+  bus.connect(presence).connect(air).connect(roof).connect(glue);
   bus.connect(verb).connect(wet).connect(glue);
   glue.connect(limiter).connect(out);
 
@@ -461,7 +464,7 @@ export function createBand(ctx, out, noise) {
     o.frequency.exponentialRampToValueAtTime(150, when + 0.09);
   }
   function hat(when, level = 1, open = false) {
-    noiseHit(when, { freq: 7000, type: 'highpass', q: 0.7, level: 0.3 * level, length: open ? 0.28 : 0.04 });
+    noiseHit(when, { freq: 7000, type: 'highpass', q: 0.7, level: 0.22 * level, length: open ? 0.24 : 0.04 });
   }
   /** A ride cymbal: a ping with a long shimmer under it. */
   function ride(when, level = 1) {
@@ -498,7 +501,7 @@ export function createBand(ctx, out, noise) {
     const mid = ctx.createBiquadFilter();
     mid.type = 'peaking'; mid.frequency.value = 900; mid.gain.value = 4; mid.Q.value = 0.8;
     const lp = ctx.createBiquadFilter();
-    lp.type = 'lowpass'; lp.frequency.value = 3800; lp.Q.value = 0.5;
+    lp.type = 'lowpass'; lp.frequency.value = 3000; lp.Q.value = 0.5;
     const p = ctx.createStereoPanner();
     p.pan.value = pan;
     const out = ctx.createGain();
@@ -677,9 +680,12 @@ export function createBand(ctx, out, noise) {
     shape.curve = curveLead;
     const lp = ctx.createBiquadFilter();
     lp.type = 'lowpass'; lp.frequency.value = 3200;
+    // The fizz the clipping adds, taken back out of the middle of it.
+    const bite = ctx.createBiquadFilter();
+    bite.type = 'peaking'; bite.frequency.value = 2600; bite.Q.value = 1; bite.gain.value = -5;
     const out = ctx.createGain();
     out.gain.value = 0.2;
-    input.connect(shape).connect(lp).connect(out);
+    input.connect(shape).connect(bite).connect(lp).connect(out);
     clean.connect(lp);
     const echo = ctx.createDelay(1);
     echo.delayTime.value = 0.3;
@@ -735,7 +741,7 @@ export function createBand(ctx, out, noise) {
     if (rock) {
       const end = env(gain, when, level, 0.012, Math.max(0.05, length * 0.8), 0.14);
       const type = kind === 'square' ? 'square' : 'sawtooth';
-      leadRig.lp.frequency.setValueAtTime(kind === 'tube' ? 2000 : 2600, when);
+      leadRig.lp.frequency.setValueAtTime(kind === 'tube' ? 1800 : 2100, when);
       const a = osc(type, NOTE(note), when, end, gain, -7);
       const b = osc(type, NOTE(note), when, end, gain, 7);
       vibrato([a, b], 5.2, 14, 0.25).stop(end);
@@ -844,9 +850,9 @@ export function createBand(ctx, out, noise) {
     }
   }
 
-  /** Sleigh bells, shaken: a cluster of little high rings, a jingle of noise. */
+  /** Sleigh bells, shaken: a cluster of little rings, a jingle of noise, kept down out of the very top. */
   function sleigh(when, level = 1) {
-    for (let i = 0; i < 3; i++) noiseHit(when + i * 0.008, { freq: 8200 + i * 900, type: 'bandpass', q: 6, level: 0.09 * level, length: 0.09 });
+    for (let i = 0; i < 3; i++) noiseHit(when + i * 0.008, { freq: 5200 + i * 700, type: 'bandpass', q: 5, level: 0.05 * level, length: 0.08 });
   }
 
   /** A celesta: a music box's bell, a sine and its bright partial, dying quickly. */
@@ -855,7 +861,7 @@ export function createBand(ctx, out, noise) {
     const end = env(g, when, 1, 0.002, 0.01, Math.min(1.2, 0.3 + length * 0.8));
     osc('sine', NOTE(note), when, end, g);
     const bell = ctx.createGain();
-    bell.gain.value = 0.3;
+    bell.gain.value = 0.12;
     bell.connect(g);
     osc('sine', NOTE(note) * 4.01, when, Math.min(end, when + 0.25), bell);
   }
@@ -936,10 +942,9 @@ export function createBand(ctx, out, noise) {
       if (of % 4 === 0) crash(when, loud ? 1 : 0.7);
     }
 
-    // ——— sleigh bells: on the eighths in the chorus, the quarters in a verse.
+    // ——— sleigh bells: on the beat, under the band.
     if (name === 'chorus' || name === 'break' || (name === 'verse' && !theme.ballad)) {
-      const every = name === 'chorus' ? 2 : 4;
-      for (let i = 0; i < steps; i += every) sleigh(at(i), i % 4 === 0 ? 1 : 0.7);
+      for (let i = 0; i < steps; i += 4) sleigh(at(i), name === 'chorus' ? 1 : 0.8);
     }
 
     // ——— bass.
