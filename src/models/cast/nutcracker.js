@@ -1,5 +1,5 @@
-import { cloth, hold, person } from 'madness-engine/characters/person';
-import { beard, mustache } from 'madness-engine/characters/wardrobe';
+import { cloth, hold, person } from 'madness-classics/characters/person';
+import { beard, mustache } from 'madness-classics/characters/wardrobe';
 
 /**
  * The Nutcracker: the toy soldier off the mantelpiece, grown to the size of

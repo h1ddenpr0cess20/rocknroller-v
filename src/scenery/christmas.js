@@ -1,5 +1,5 @@
-import { glow, gloss, kit, metal, seeded, std } from 'madness-engine/scenery/gear/dressing';
-import { hangers, heading, mat, row, shadow } from 'madness-engine/scenery/gear/common';
+import { glow, gloss, kit, metal, seeded, std } from 'madness-classics/scenery/gear/dressing';
+import { hangers, heading, mat, row, shadow } from 'madness-classics/scenery/gear/common';
 import { gift, materialsOf } from './tree.js';
 
 /**

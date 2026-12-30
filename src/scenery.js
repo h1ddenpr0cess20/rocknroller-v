@@ -1,5 +1,5 @@
-import { createExit as exit, createVenueMeshes as venueMeshes } from 'madness-engine/venue/scenery';
-import { bill } from 'madness-engine/textures/venue';
+import { createExit as exit, createVenueMeshes as venueMeshes } from 'madness-classics/venue/scenery';
+import { bill } from 'madness-classics/textures/venue';
 
 /**
  * The floors, laid square. The engine turns and flips every floor tile its

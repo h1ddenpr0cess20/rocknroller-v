@@ -1,5 +1,5 @@
 import { pelt } from 'madness-engine/models/skins';
-import { hold, person, strap } from 'madness-engine/characters/person';
+import { hold, person, strap } from 'madness-classics/characters/person';
 
 /**
  * Krampus: Saint Nicholas's other half, out on the fifth of December for

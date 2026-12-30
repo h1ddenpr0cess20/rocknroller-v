@@ -1,5 +1,5 @@
-import { FACING, PROPS } from 'madness-engine/scenery/gear/decor';
-import { BUMPERS, DROPS, RIDES } from 'madness-engine/scenery/gear/travel';
+import { FACING, PROPS } from 'madness-classics/scenery/gear/decor';
+import { BUMPERS, DROPS, RIDES } from 'madness-classics/scenery/gear/travel';
 import * as XMAS from './christmas.js';
 import { iceblocks } from './iceblocks.js';
 import { xmastree } from './tree.js';

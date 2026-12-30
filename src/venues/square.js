@@ -1,6 +1,6 @@
-import { digger } from 'madness-engine/venue/dig';
+import { digger } from 'madness-classics/venue/dig';
 import { Venue } from '../venue.js';
-import { barred, branch, facingRot, flat, toBack, wallTile, wash } from 'madness-engine/venue/helpers';
+import { barred, branch, facingRot, flat, toBack, wallTile, wash } from 'madness-classics/venue/helpers';
 
 /**
  * Stop 12: The Big Tree, Christmas Eve, the last night of the tour. The

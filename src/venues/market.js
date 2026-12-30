@@ -1,6 +1,6 @@
-import { digger } from 'madness-engine/venue/dig';
+import { digger } from 'madness-classics/venue/dig';
 import { Venue } from '../venue.js';
-import { across, backTile, barred, flat, loop, pick, wallTile } from 'madness-engine/venue/helpers';
+import { across, backTile, barred, flat, loop, pick, wallTile } from 'madness-classics/venue/helpers';
 
 /**
  * Stop 1: The Christmas Market, the thirteenth of December. Off the tour bus in

@@ -1,6 +1,6 @@
-import { GRADES } from 'madness-engine/moods/grades';
-import { paintRoom } from 'madness-engine/textures/rooms/venue';
-import { paintSky } from 'madness-engine/textures/skies/skyline';
+import { GRADES } from 'madness-classics/moods/grades';
+import { paintRoom } from 'madness-classics/textures/rooms/venue';
+import { paintSky } from 'madness-classics/textures/skies/skyline';
 import { STOPS } from './venues/index.js';
 
 /**

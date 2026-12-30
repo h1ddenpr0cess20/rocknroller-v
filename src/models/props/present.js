@@ -1,5 +1,5 @@
 import { rgb } from 'madness-engine/models/sdf';
-import { PICK_MATERIALS, pick } from 'madness-engine/props/pick';
+import { PICK_MATERIALS, pick } from 'madness-classics/props/pick';
 
 /**
  * A present: a box in red paper with gold stars on it, a green ribbon each
