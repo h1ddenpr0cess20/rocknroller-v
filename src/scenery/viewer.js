@@ -5,8 +5,8 @@
  */
 import { createStage } from 'madness-engine/stage';
 import { createView } from 'madness-engine/views/arcade';
-import { PROPS } from 'madness-engine/scenery/gear/decor';
-import { MOODS } from 'madness-engine/moods';
+import { PROPS } from 'madness-classics/scenery/gear/decor';
+import { MOODS } from 'madness-classics/moods';
 import './sights.js';
 
 const q = new URLSearchParams(location.search);

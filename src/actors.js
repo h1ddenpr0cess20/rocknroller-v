@@ -1,6 +1,6 @@
 import { createFoeMesh, FLIGHT, FOES, KNOCKED_OUT } from './foes.js';
 import { icePanel } from './scenery/iceblocks.js';
-import { createBumperMesh, createDropMesh, createGateMesh, createLiftMesh, createPanelMesh, createPickupMesh, createPyroMesh, usePickups } from 'madness-engine/scenery/gear/machinery';
+import { createBumperMesh, createDropMesh, createGateMesh, createLiftMesh, createPanelMesh, createPickupMesh, createPyroMesh, usePickups } from 'madness-classics/scenery/gear/machinery';
 import { collideBalls, createBall, PUSH, stepBall } from 'madness-engine/physics';
 import { isBaked, ready } from './models/library.js';
 import { PROPS as PICKUPS } from './models/props/index.js';

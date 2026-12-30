@@ -1,6 +1,6 @@
-import { digger } from 'madness-engine/venue/dig';
+import { digger } from 'madness-classics/venue/dig';
 import { Venue } from '../venue.js';
-import { across, backTile, barred, branch, flat, loop, wallTile, wash } from 'madness-engine/venue/helpers';
+import { across, backTile, barred, branch, flat, loop, wallTile, wash } from 'madness-classics/venue/helpers';
 
 /**
  * Stop 6: The Rooftops, the eighteenth of December. The show tonight is in

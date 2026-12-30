@@ -1,4 +1,4 @@
-import { createIce } from 'madness-engine/scenery/ice';
+import { createIce } from 'madness-classics/scenery/ice';
 
 /**
  * Blocks of ice, cut from the lake and stacked: the engine's ice blocks

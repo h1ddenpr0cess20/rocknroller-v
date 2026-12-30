@@ -1,4 +1,4 @@
-import { LOOKAHEAD, distortion, room } from 'madness-engine/music/theory';
+import { LOOKAHEAD, distortion, room } from 'madness-classics/music/theory';
 export { LOOKAHEAD };
 
 /**

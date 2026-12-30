@@ -1,6 +1,6 @@
 import { CAST } from './models/cast/index.js';
 import { isBaked, ready } from './models/library.js';
-import { createFoeMeshes } from 'madness-engine/venue/foemesh';
+import { createFoeMeshes } from 'madness-classics/venue/foemesh';
 
 /**
  * Who is in the way: the annoying people you meet in December — the
@@ -68,7 +68,7 @@ export const FOES = Object.freeze({
   nutcracker: { name: 'The Nutcracker', blurb: 'Off the mantelpiece and the size of a house. Marches on the beat. Cracks nuts. You are a very big nut.', move: 'walk', toughness: 10, power: 12, hype: 1500, radius: 1.0, speed: 1.8, boss: true, hp: 70, tactic: 'tempo' },
 });
 
-export { BOARD_DETAIL, FLIGHT, KNOCKED_OUT, STRIKE } from 'madness-engine/venue/foemesh';
+export { BOARD_DETAIL, FLIGHT, KNOCKED_OUT, STRIKE } from 'madness-classics/venue/foemesh';
 
 /** A foe to look at: the engine's mesh, with this tour's roster and cast. */
 export const { createFoeMesh } = createFoeMeshes({ foes: FOES, cast: CAST, isBaked, ready });
